@@ -1,30 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coming soon</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0f172a;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    h1 {
-      margin: 0;
-      padding: 0 16px;
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      font-weight: 600;
-      text-align: center;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ōptum | Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #0b1730; }
+
+  /* Background with a slow zoom */
+  .bg {
+    position: fixed; inset: 0;
+    background: url("background.png") center / cover no-repeat;
+    animation: zoom 24s ease-in-out infinite alternate;
+  }
+  /* Darkens the edges so the logo and text stand out */
+  .shade {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(5,12,30,.50), rgba(5,12,30,.15) 55%, rgba(5,12,30,.55)),
+      linear-gradient(to bottom, rgba(5,12,30,.25), rgba(5,12,30,.10) 55%, rgba(5,12,30,.85));
+  }
+  canvas { position: fixed; left: 0; bottom: 0; width: 100%; height: 45%; pointer-events: none; }
+
+  main {
+    position: relative; z-index: 1; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 16px 8vh; text-align: center;
+  }
+  .logo {
+    width: min(720px, 88vw); height: auto;
+    animation: enter 1.2s ease-out both, glow 4s ease-in-out 1.2s infinite;
+  }
+  h1 {
+    margin-top: clamp(8px, 2vh, 24px);
+    font-family: "Orbitron", system-ui, sans-serif; font-weight: 600;
+    font-size: clamp(1.1rem, 3.6vw, 2.4rem);
+    letter-spacing: .35em; padding-left: .35em; text-transform: uppercase;
+    background: linear-gradient(100deg, #cfe3ff 35%, #fff 50%, #cfe3ff 65%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,.8));
+    animation: enter 1.2s ease-out .5s both, shine 4s linear infinite;
+  }
+  .line {
+    width: min(420px, 60vw); height: 2px; margin-top: 18px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    animation: enter 1.2s ease-out .9s both;
+  }
+
+  @keyframes zoom  { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes enter { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(255,255,255,.2)); }
+    50%      { filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(190,220,255,.7)); }
+  }
+  @keyframes shine { from { background-position: 100% 0; } to { background-position: -66.6% 0; } }
+  @media (prefers-reduced-motion: reduce) { .bg, .logo, h1, .line { animation: none; } }
+</style>
 </head>
 <body>
-  <h1>Coming soon</h1>
+  <div class="bg"></div>
+  <div class="shade"></div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+
+  <main>
+    <img class="logo" src="logo.png" alt="Ōptum" width="1024" height="241">
+    <h1>Coming Soon...</h1>
+    <div class="line"></div>
+  </main>
+
+<script>
+  // Small white sparks rising from the bottom
+  const canvas = document.getElementById("sparks");
+  const ctx = canvas.getContext("2d");
+  let w, h, sparks = [];
+
+  function newSpark(anywhere) {
+    return {
+      x: Math.random() * w,
+      y: anywhere ? h - Math.random() * h * 0.8 : h + 5,
+      r: Math.random() * 1.6 + 0.6,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: Math.random() * 1.1 + 0.4,
+      life: Math.random() * 0.5 + 0.5,
+      fade: Math.random() * 0.005 + 0.003
+    };
+  }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(160, Math.round(w / 9));
+    sparks = Array.from({ length: count }, () => newSpark(true));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.shadowColor = "#fff";
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = "#fff";
+    sparks.forEach((s, i) => {
+      s.x += s.vx + Math.sin(s.y / 25) * 0.2;
+      s.y -= s.vy;
+      s.life -= s.fade;
+      if (s.life <= 0 || s.y < 0) { sparks[i] = newSpark(false); return; }
+      ctx.globalAlpha = s.life * Math.min(1, s.y / (h * 0.4));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(draw);
+  }
+
+  addEventListener("resize", resize);
+  resize();
+  draw();
+</script>
 </body>
 </html>
