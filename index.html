@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <title>OPTUM - Admin Panel</title>
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('optum_admin_theme');
+            if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-booting">
+
+    <!-- Full-width 2013 Gray Top Header (identical to optum-general) -->
+    <header class="topbar-2013">
+        <div class="topbar-inner">
+            <div class="header-left">
+                <div class="logo-wrapper">
+                    <a href="#/dashboard"><img src="media/Optum2013.webp" alt="Optum 2013"></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================= PAGE ======================= -->
+    <main class="page">
+        <div class="sheet">
+            <div class="sheet-head">
+                <h1>Admin Panel</h1>
+                <div class="sheet-who">
+                    <span class="mode-pill" id="modePill" hidden></span>
+                    <span>Logged in as <b id="sessionName">—</b> <span class="rank-owner" id="sessionRank"></span></span>
+                </div>
+            </div>
+
+            <div class="admin-layout">
+                <aside class="admin-nav" id="adminNav"></aside>
+                <div class="admin-content" id="main"></div>
+            </div>
+        </div>
+
+        <div id="lockRoot"></div>
+
+        <div class="page-footer">&copy; 2026 Optum2013 Project</div>
+    </main>
+
+    <div class="scrim" id="scrim"></div>
+    <div id="modal-root"></div>
+    <div class="toast-root" id="toast-root"></div>
+
+    <noscript>
+        <div style="padding:40px;font-family:Arial,sans-serif">This panel needs JavaScript enabled.</div>
+    </noscript>
+
+    <script src="js/api.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/views-core.js"></script>
+    <script src="js/views-content.js"></script>
+    <script src="js/views-games.js"></script>
+    <script src="js/views-system.js"></script>
+    <script src="js/views-user.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

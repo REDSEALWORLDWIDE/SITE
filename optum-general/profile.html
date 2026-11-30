@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Optum2013</title>
+    <link rel="stylesheet" href="style.css?v=7">
+    <style>
+        /* Classic 2013/2014 Two-Column Profile Layout (adapted to Optum2013) */
+        .profile-wrapper {
+            width: calc(100% - 20px);
+            max-width: 970px;
+            margin: 18px auto 45px auto;
+            background: #ffffff;
+            border: 1px solid #991248;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            padding: 18px 20px 25px 20px;
+            box-sizing: border-box;
+        }
+
+        .profile-two-col {
+            display: grid;
+            grid-template-columns: 440px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Left Column: Header, Avatar, Statistics, Badges */
+        .profile-left-col {
+            border-right: 1px solid #e2e2e2;
+            padding-right: 22px;
+        }
+
+        .profile-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .profile-main-title {
+            font-size: 26px;
+            font-weight: normal;
+            color: #343434;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .profile-handle {
+            font-size: 13px;
+            color: #777777;
+            margin-top: 2px;
+        }
+
+        .profile-more-dots {
+            color: #777777;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 2px 6px;
+            user-select: none;
+        }
+
+        .profile-presence-tag {
+            text-align: center;
+            font-size: 12px;
+            color: #2e8b57;
+            font-weight: bold;
+            margin: 6px 0 4px 0;
+        }
+
+        .profile-presence-tag.offline {
+            color: #777777;
+            font-weight: normal;
+        }
+
+        .profile-counts-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .profile-counts-row a {
+            color: #b30059;
+            text-decoration: none;
+        }
+
+        .profile-counts-row a:hover {
+            text-decoration: underline;
+        }
+
+        .profile-avatar-stage {
+            text-align: center;
+            padding: 8px 0 12px 0;
+        }
+
+        .profile-avatar-stage img {
+            width: 175px;
+            height: 225px;
+            object-fit: contain;
+        }
+
+        .profile-action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn-profile-2013 {
+            background: linear-gradient(to bottom, #ffffff 0%, #e4e4e4 100%);
+            border: 1px solid #a8a8a8;
+            color: #222222;
+            font-size: 12px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-profile-2013:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #ffffff 0%, #efefef 100%);
+            border-color: #888888;
+        }
+
+        .btn-profile-2013:disabled {
+            color: #999999;
+            background: #f5f5f5;
+            border-color: #d4d4d4;
+            cursor: default;
+        }
+
+        .profile-blurb-area {
+            text-align: center;
+            font-size: 12px;
+            color: #333333;
+            min-height: 18px;
+            margin-bottom: 6px;
+            word-break: break-word;
+        }
+
+        .blurb-edit-toggle {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .blurb-edit-toggle a {
+            font-size: 11px;
+            color: #b30059;
+            text-decoration: none;
+        }
+
+        .blurb-edit-toggle a:hover {
+            text-decoration: underline;
+        }
+
+        .blurb-editor-box {
+            display: none;
+            margin: 8px 0 12px 0;
+            text-align: center;
+        }
+
+        .blurb-editor-box input {
+            width: 72%;
+            height: 24px;
+            padding: 2px 6px;
+            border: 1px solid #999999;
+            font-size: 12px;
+        }
+
+        .profile-section-divider {
+            border: none;
+            border-top: 1px solid #dcdcdc;
+            margin: 16px 0;
+        }
+
+        .section-heading-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-heading-2013 {
+            font-size: 22px;
+            font-weight: normal;
+            color: #343434;
+            margin: 0;
+        }
+
+        .section-link-right {
+            font-size: 13px;
+            color: #555555;
+            text-decoration: none;
+        }
+
+        .section-link-right:hover {
+            color: #b30059;
+            text-decoration: underline;
+        }
+
+        /* Statistics Table */
+        .stats-table-2013 {
+            margin: 12px auto 6px auto;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .stats-table-2013 td.stat-key {
+            text-align: right;
+            font-weight: bold;
+            color: #333333;
+            text-decoration: underline;
+            padding: 3px 10px 3px 0;
+        }
+
+        .stats-table-2013 td.stat-value {
+            text-align: left;
+            color: #444444;
+            padding: 3px 0;
+        }
+
+        .report-abuse-row {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .report-abuse-row a {
+            font-size: 11px;
+            color: #d98a8a;
+            text-decoration: none;
+        }
+
+        .report-abuse-row a:hover {
+            text-decoration: underline;
+        }
+
+        /* Right Column: Experiences Accordion & Friends */
+        .experiences-accordion {
+            border: 1px solid #dcdcdc;
+            background: #ffffff;
+        }
+
+        .exp-acc-item {
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .exp-acc-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-acc-header {
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333333;
+            background: #f9f9f9;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exp-acc-header:hover {
+            background: #fceef5;
+        }
+
+        .exp-acc-body {
+            padding: 12px;
+            background: #ffffff;
+        }
+
+        .exp-meta-line {
+            font-size: 12px;
+            color: #555555;
+            margin-bottom: 8px;
+        }
+
+        .exp-thumb-placeholder {
+            width: 100%;
+            height: 210px;
+            background: #2b2b2b;
+            border: 1px solid #b5b5b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .btn-play-green-2013 {
+            background: linear-gradient(to bottom, #35b84b 0%, #1d8f31 100%);
+            border: 1px solid #146922;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 6px 34px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-play-green-2013:hover {
+            background: linear-gradient(to bottom, #3ec955 0%, #22a138 100%);
+        }
+
+        .btn-see-all-blue {
+            background: linear-gradient(to bottom, #3b76c4 0%, #1e5299 100%);
+            border: 1px solid #163d73;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-see-all-blue:hover {
+            background: linear-gradient(to bottom, #4a85d4 0%, #255fad 100%);
+        }
+
+        .empty-section-box {
+            border: 1px dashed #d4d4d4;
+            background: #fafafa;
+            padding: 22px 14px;
+            text-align: center;
+            font-size: 12px;
+            color: #777777;
+        }
+
+        @media (max-width: 820px) {
+            .profile-two-col {
+                grid-template-columns: 1fr;
+            }
+            .profile-left-col {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 1px solid #dcdcdc;
+                padding-bottom: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Full-Width 2013 Pink Top Bar -->
+    <div class="header-2013">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo-wrapper">
+                    <a href="index.html"><img src="Optum2013.webp" alt="Optum 2013"></a>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="games.html">Games</a>
+                    <a href="catalog.html">Catalog</a>
+                    <a href="develop.html">Develop</a>
+                    <a href="buildersclub.html">Builders Club</a>
+                    <a href="forum.html">Forum</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="signup.html" class="signup-link">Sign Up</a>
+                <span class="or-text">or</span>
+                <a href="login.html" class="login-btn-2013">Login &#9662;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Profile Wrapper -->
+    <div class="profile-wrapper">
+        <div class="profile-two-col">
+            <!-- LEFT COLUMN -->
+            <div class="profile-left-col">
+                <div class="profile-title-row">
+                    <div>
+                        <h1 class="profile-main-title" id="profTitle">Guest's profile</h1>
+                        <div class="profile-handle" id="profHandle">@Guest</div>
+                    </div>
+                    <div class="profile-more-dots" title="More Options">&bull;&bull;&bull;</div>
+                </div>
+
+                <div class="profile-presence-tag" id="profPresence">[ Website ]</div>
+
+                <div class="profile-counts-row">
+                    <a href="#friendsSection" id="profFriendsCount">0 Friends</a>
+                    <a href="#friendsSection" id="profFollowersCount">0 Followers</a>
+                    <a href="#friendsSection" id="profFollowingCount">0 Following</a>
+                </div>
+
+                <div class="profile-avatar-stage">
+                    <img id="profAvatarImg" src="avatar-boy.png" alt="Player Avatar">
+                </div>
+
+                <div class="profile-action-buttons">
+                    <button type="button" class="btn-profile-2013" id="profAddFriendBtn" disabled>Add Friend</button>
+                    <button type="button" class="btn-profile-2013" id="profMessageBtn" disabled>Message</button>
+                </div>
+
+                <div class="profile-blurb-area" id="profBlurbText"></div>
+
+                <div class="blurb-edit-toggle" id="blurbToggleRow">
+                    <a href="#" id="toggleBlurbEditorLink">Edit Blurb</a>
+                </div>
+                <div class="blurb-editor-box" id="blurbEditorBox">
+                    <input type="text" id="profBlurbInput" maxlength="140" placeholder="Enter profile blurb...">
+                    <button type="button" class="btn-profile-2013" id="saveProfBlurbBtn">Save</button>
+                </div>
+
+                <hr class="profile-section-divider">
+
+                <!-- Statistics Section -->
+                <div>
+                    <h2 class="section-heading-2013">Statistics</h2>
+                    <table class="stats-table-2013">
+                        <tr>
+                            <td class="stat-key">Join Date:</td>
+                            <td class="stat-value" id="profJoinDate">11/17/2026</td>
+                        </tr>
+                        <tr>
+                            <td class="stat-key">Last Online:</td>
+                            <td class="stat-value" id="profLastOnline">Now</td>
+                        </tr>
+                        <tr>
+                            <td class="stat-key">Place Visits:</td>
+                            <td class="stat-value" id="profPlaceVisits">0</td>
+                        </tr>
+                    </table>
+                    <div class="report-abuse-row">
+                        <a href="#" onclick="alert('Report submitted to Optum2013 moderation.'); return false;">Report Abuse</a>
+                    </div>
+                </div>
+
+                <hr class="profile-section-divider">
+
+                <!-- Optum Badges Section -->
+                <div>
+                    <div class="section-heading-row">
+                        <h2 class="section-heading-2013">Optum Badges</h2>
+                        <a href="#" class="section-link-right" onclick="return false;">See More</a>
+                    </div>
+                    <div id="profBadgesContainer" class="empty-section-box">
+                        This user doesn't have any Optum Badges yet.
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="profile-right-col">
+                <!-- Experiences Section -->
+                <div>
+                    <div class="section-heading-row">
+                        <h2 class="section-heading-2013">Experiences</h2>
+                    </div>
+                    <div id="profExperiencesContainer" class="empty-section-box">
+                        This user doesn't have any experiences yet.
+                    </div>
+                </div>
+
+                <hr class="profile-section-divider" style="margin: 22px 0;">
+
+                <!-- Friends Section -->
+                <div id="friendsSection">
+                    <div class="section-heading-row">
+                        <h2 class="section-heading-2013" id="profFriendsHeading">Friends (0)</h2>
+                        <a href="#" class="btn-see-all-blue" onclick="return false;">See All</a>
+                    </div>
+                    <div id="profFriendsContainer" class="empty-section-box">
+                        This user doesn't have any friends yet.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-text">&copy; 2026 Optum2013 Project</div>
+    </div>
+
+    <script src="auth.js?v=7"></script>
+    <script>
+        (function () {
+            function getCurrentUser() {
+                try {
+                    return JSON.parse(localStorage.getItem('optum2013_current_user'));
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function formatToday() {
+                const d = new Date();
+                return `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const user = getCurrentUser();
+                const username = user ? user.username : 'Guest';
+
+                document.title = `${username}'s Profile - Optum2013`;
+                document.getElementById('profTitle').textContent = `${username}'s profile`;
+                document.getElementById('profHandle').textContent = `@${username.replace(/\s+/g, '')}`;
+
+                const avatarImg = document.getElementById('profAvatarImg');
+                if (user && user.gender === 'girl') {
+                    avatarImg.src = 'avatar-girl.png';
+                } else {
+                    avatarImg.src = 'avatar-boy.png';
+                }
+
+                // New account defaults: 0 friends, 0 followers, 0 following, 0 visits, 0 badges
+                const friends = (user && Array.isArray(user.friends)) ? user.friends : [];
+                const followers = (user && typeof user.followers === 'number') ? user.followers : 0;
+                const following = (user && typeof user.following === 'number') ? user.following : 0;
+                const visits = (user && typeof user.placeVisits === 'number') ? user.placeVisits : 0;
+
+                document.getElementById('profFriendsCount').textContent = `${friends.length} Friends`;
+                document.getElementById('profFollowersCount').textContent = `${followers} Followers`;
+                document.getElementById('profFollowingCount').textContent = `${following} Following`;
+                document.getElementById('profFriendsHeading').textContent = `Friends (${friends.length})`;
+                document.getElementById('profPlaceVisits').textContent = visits.toLocaleString();
+                document.getElementById('profJoinDate').textContent = (user && user.joinDate) ? user.joinDate : formatToday();
+
+                // Blurb (empty by default for new accounts)
+                const blurbEl = document.getElementById('profBlurbText');
+                if (user && user.blurb) {
+                    blurbEl.textContent = user.blurb;
+                } else {
+                    blurbEl.textContent = '';
+                }
+
+                // Toggle blurb editor for logged-in user
+                const toggleLink = document.getElementById('toggleBlurbEditorLink');
+                const editorBox = document.getElementById('blurbEditorBox');
+                const blurbInput = document.getElementById('profBlurbInput');
+                const saveBtn = document.getElementById('saveProfBlurbBtn');
+
+                if (!user || user.isGuest) {
+                    document.getElementById('blurbToggleRow').style.display = 'none';
+                }
+
+                toggleLink.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    editorBox.style.display = editorBox.style.display === 'block' ? 'none' : 'block';
+                    blurbInput.value = (user && user.blurb) ? user.blurb : '';
+                });
+
+                saveBtn.addEventListener('click', function () {
+                    const val = blurbInput.value.trim();
+                    blurbEl.textContent = val;
+                    if (user) {
+                        user.blurb = val;
+                        localStorage.setItem('optum2013_current_user', JSON.stringify(user));
+                    }
+                    editorBox.style.display = 'none';
+                });
+
+                // Render user's places ONLY if they explicitly created places in Develop (empty for new accounts)
+                const placesKey = user && !user.isGuest
+                    ? 'optum2013_places_' + user.username.toLowerCase()
+                    : 'optum2013_places';
+                const savedPlaces = JSON.parse(localStorage.getItem(placesKey) || '[]');
+                const expContainer = document.getElementById('profExperiencesContainer');
+
+                if (Array.isArray(savedPlaces) && savedPlaces.length > 0) {
+                    expContainer.className = 'experiences-accordion';
+                    expContainer.innerHTML = savedPlaces.map((p, idx) => `
+                        <div class="exp-acc-item">
+                            <div class="exp-acc-header" data-idx="${idx}">
+                                <span>${idx === 0 ? '&#9662;' : '&#9656;'}</span>
+                                <span>${p.title}</span>
+                            </div>
+                            <div class="exp-acc-body" style="display: ${idx === 0 ? 'block' : 'none'};">
+                                <div class="exp-meta-line">Playing 0 &nbsp; Visits ${p.visits || 0}</div>
+                                <div class="exp-thumb-placeholder">Optum2013 Place Preview</div>
+                                <div style="font-size:12px; color:#555; margin-bottom:6px;">This game has no description</div>
+                                <button type="button" class="btn-play-green-2013" onclick="alert('Launching Optum2013 client...')">Play</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    expContainer.querySelectorAll('.exp-acc-header').forEach(hdr => {
+                        hdr.addEventListener('click', function () {
+                            const body = this.nextElementSibling;
+                            const isOpen = body.style.display === 'block';
+                            expContainer.querySelectorAll('.exp-acc-body').forEach(b => b.style.display = 'none');
+                            expContainer.querySelectorAll('.exp-acc-header span:first-child').forEach(s => s.innerHTML = '&#9656;');
+                            if (!isOpen) {
+                                body.style.display = 'block';
+                                this.querySelector('span:first-child').innerHTML = '&#9662;';
+                            }
+                        });
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

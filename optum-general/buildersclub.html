@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Builders Club - Optum2013</title>
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .bc-wrapper {
+            width: calc(100% - 20px);
+            max-width: 970px;
+            margin: 18px auto 45px auto;
+            background: #ffffff;
+            border: 1px solid #991248;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .bc-tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .bc-card {
+            border: 1px solid #b5b5b5;
+            background: #ffffff;
+            text-align: center;
+        }
+        .bc-card-header {
+            padding: 12px;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .bc-classic { background: linear-gradient(to bottom, #3b76c4 0%, #234d87 100%); }
+        .bc-turbo   { background: linear-gradient(to bottom, #e67e22 0%, #b35900 100%); }
+        .bc-outrage { background: linear-gradient(to bottom, #ff4d94 0%, #991248 100%); }
+        .bc-card ul {
+            list-style: none;
+            padding: 14px;
+            margin: 0;
+            text-align: left;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+        @media (max-width: 768px) {
+            .bc-tiers-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-2013">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo-wrapper">
+                    <a href="index.html"><img src="Optum2013.webp" alt="Optum 2013"></a>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="games.html">Games</a>
+                    <a href="catalog.html">Catalog</a>
+                    <a href="develop.html">Develop</a>
+                    <a href="buildersclub.html">Builders Club</a>
+                    <a href="forum.html">Forum</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="signup.html" class="signup-link">Sign Up</a>
+                <span class="or-text">or</span>
+                <a href="login.html" class="login-btn-2013">Login &#9662;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="bc-wrapper">
+        <h1 style="font-size:28px; color:#991248; margin:0 0 6px 0;">Upgrade to Builders Club!</h1>
+        <p style="margin:0 0 14px 0; color:#444;">Get daily OptumBux, extra active places, and exclusive 2013 Builders Club perks for free during beta!</p>
+
+        <div class="bc-tiers-grid">
+            <div class="bc-card">
+                <div class="bc-card-header bc-classic">Builders Club (BC)</div>
+                <ul>
+                    <li>&#10004; <strong>15 R$</strong> Daily Stipend</li>
+                    <li>&#10004; Up to <strong>10</strong> Active Places</li>
+                    <li>&#10004; Create &amp; Sell Shirts/Pants</li>
+                    <li>&#10004; Classic BC Hard Hat</li>
+                </ul>
+                <div style="padding:12px; border-top:1px solid #eee;">
+                    <button type="button" class="btn-yellow-2013" onclick="claimBC('BC', 15)">Activate Free Beta BC</button>
+                </div>
+            </div>
+
+            <div class="bc-card">
+                <div class="bc-card-header bc-turbo">Turbo Builders Club (TBC)</div>
+                <ul>
+                    <li>&#10004; <strong>35 R$</strong> Daily Stipend</li>
+                    <li>&#10004; Up to <strong>25</strong> Active Places</li>
+                    <li>&#10004; Join up to 20 Groups</li>
+                    <li>&#10004; Turbo BC Hard Hat</li>
+                </ul>
+                <div style="padding:12px; border-top:1px solid #eee;">
+                    <button type="button" class="btn-yellow-2013" onclick="claimBC('TBC', 35)">Activate Free Beta TBC</button>
+                </div>
+            </div>
+
+            <div class="bc-card">
+                <div class="bc-card-header bc-outrage">Outrageous Builders Club (OBC)</div>
+                <ul>
+                    <li>&#10004; <strong>60 R$</strong> Daily Stipend</li>
+                    <li>&#10004; Up to <strong>100</strong> Active Places</li>
+                    <li>&#10004; Exclusive Pink/Black OBC Theme</li>
+                    <li>&#10004; Outrageous Hard Hat</li>
+                </ul>
+                <div style="padding:12px; border-top:1px solid #eee;">
+                    <button type="button" class="btn-yellow-2013" onclick="claimBC('OBC', 60)">Activate Free Beta OBC</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-text">&copy; 2026 Optum2013 Project</div>
+    </div>
+
+    <script src="auth.js?v=6"></script>
+    <script>
+        function claimBC(tier, bonus) {
+            const user = JSON.parse(localStorage.getItem('optum2013_current_user') || 'null');
+            if (!user) {
+                alert('Please Login or Sign Up first to claim your Builders Club stipend!');
+                window.location.href = 'login.html';
+                return;
+            }
+            user.bc = tier;
+            user.robux = (user.robux || 0) + bonus;
+            localStorage.setItem('optum2013_current_user', JSON.stringify(user));
+            alert(`Activated ${tier}! +${bonus} R$ added to your account.`);
+            location.reload();
+        }
+    </script>
+</body>
+</html>

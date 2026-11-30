@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog - Optum2013</title>
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        /* Catalog page styles */
+        .catalog-wrapper {
+            width: calc(100% - 20px);
+            max-width: 970px;
+            margin: 18px auto 45px auto;
+            background: #ffffff;
+            border: 1px solid #991248;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .catalog-header {
+            background: linear-gradient(to bottom, #f7f7f7 0%, #e4e4e4 100%);
+            border-bottom: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .catalog-header .sort-by {
+            float: right;
+            font-size: 11px;
+            color: #b30059;
+        }
+
+        .catalog-header .sort-by a {
+            color: #b30059;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+
+        .catalog-header .sort-by a:hover {
+            text-decoration: underline;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 14px;
+        }
+
+        .catalog-card {
+            border: 1px solid #b5b5b5;
+            background: #ffffff;
+            border-top: 3px solid #991248;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .catalog-card:hover {
+            border-color: #e67e22;
+        }
+
+        .catalog-card-image {
+            width: 100%;
+            height: 120px;
+            background: #f0f0f0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 11px;
+            min-height: 120px;
+        }
+
+        .catalog-card-info {
+            padding: 8px 6px;
+        }
+
+        .catalog-card-name {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            height: 36px;
+            overflow: hidden;
+        }
+
+        .catalog-card-type {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .catalog-card-price {
+            font-size: 14px;
+            color: #991248;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .catalog-card-free {
+            color: #4CAF50;
+            font-size: 10px;
+        }
+
+        .catalog-card-sales {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .catalog-card-status {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-top: 4px;
+        }
+
+        .catalog-card-status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .catalog-card-status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .catalog-card-status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .no-items {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-2013">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo-wrapper">
+                    <a href="index.html"><img src="Optum2013.webp" alt="Optum 2013"></a>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="games.html">Games</a>
+                    <a href="catalog.html">Catalog</a>
+                    <a href="develop.html">Develop</a>
+                    <a href="buildersclub.html">Builders Club</a>
+                    <a href="forum.html">Forum</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="signup.html" class="signup-link">Sign Up</a>
+                <span class="or-text">or</span>
+                <a href="login.html" class="login-btn-2013">Login &#9662;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="catalog-wrapper">
+        <div class="catalog-header">
+            <span>Catalog</span>
+            <div class="sort-by">
+                <a href="#">Sort by: Relevance</a>
+                <a href="#">Price</a>
+                <a href="#">Newest</a>
+            </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+            <!-- Catalog items will be rendered here by JS -->
+        </div>
+
+        <div class="no-items" id="no-items">
+            No catalog items yet.
+        </div>
+    </div>
+
+    <script src="auth.js?v=6"></script>
+    <script>
+        // Catalog data from admin store
+        const catalogItems = [
+            <!-- Example items - will be populated from localStore -->
+        ];
+
+        // Render catalog items
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const noItems = document.getElementById('no-items');
+            const items = JSON.parse(localStorage.getItem('optum2013_catalog') || '[]');
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = '';
+                noItems.style.display = 'block';
+                return;
+            }
+
+            grid.innerHTML = items.map((item, index) => {
+                const statusClass = `catalog-card-status-${item.status || 'Pending'.toLowerCase().replace(/\s/g, '')}`;
+                const priceText = item.price === 0 ? '<span class="catalog-card-free">Free</span>' : `${item.currency || 'R$'} ${item.price}`;
+                const salesText = item.sales > 0 ? `(${item.sales} sales)` : '';
+
+                return `
+                    <div class="catalog-card" style="cursor: pointer;" onclick="viewItem(${item.id})">
+                        <div class="catalog-card-image">🎩</div>
+                        <div class="catalog-card-info">
+                            <div class="catalog-card-name">${item.name || 'Unnamed Item'}</div>
+                            <div class="catalog-card-type">${item.type || 'Hat'}</div>
+                            <div class="catalog-card-price">${priceText}</div>
+                            <div class="catalog-card-sales">${salesText}</div>
+                            <div class="catalog-card-status ${item.status ? statusClass.replace('catalog-card-status-', '')}">${item.status || 'Pending'}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            noItems.style.display = 'none';
+        }
+
+        // View item detail
+        function viewItem(itemId) {
+            const items = JSON.parse(localStorage.getItem('optum2013_catalog') || '[]');
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+
+            const statusClass = item.status === 'Approved' ? 'approved' : item.status === 'Pending' ? 'pending' : 'rejected';
+            alert(`Item Details:\n\nName: ${item.name}\nType: ${item.type}\nPrice: ${item.currency || 'R$'} ${item.price}\nStatus: ${item.status}\nSales: ${item.sales}\nID: #${item.id}`);
+        }
+
+        // Open new item modal
+        function openNewItemModal() {
+            if (!confirm('Please login or sign up first to create catalog items.')) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const user = JSON.parse(localStorage.getItem('optum2013_current_user') || 'null');
+            if (!user) {
+                alert('Please Login or Sign Up first to create catalog items!');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const types = ['Hat', 'Face', 'Gear', 'Shirt', 'Pants', 'Bundle', 'Animation'];
+            const type = types[Math.floor(Math.random() * types.length)]; // placeholder
+
+            if (prompt('Enter item name:', '') === null) return;
+
+            const name = prompt('Enter item name:');
+            if (!name) return;
+
+            const price = prompt('Enter price (0 for free):');
+            const priceNum = price !== null && !isNaN(price) ? Math.max(0, Number(price)) : 0;
+
+            const currency = prompt('Enter currency (R$/Tix):') || 'R$';
+
+            const newItem = {
+                id: Date.now(),
+                name,
+                type: type,
+                creator: user.username || user.name || 'User',
+                price: priceNum,
+                currency,
+                sales: 0,
+                status: 'Pending',
+                created: new Date().toISOString()
+            };
+
+            let items = JSON.parse(localStorage.getItem('optum2013_catalog') || '[]');
+            items.unshift(newItem);
+            localStorage.setItem('optum2013_catalog', JSON.stringify(items));
+
+            renderCatalog();
+            alert(`Catalog item "${name}" created and added to pending review!`);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', renderCatalog);
+    </script>
+
+</body>
+</html>
