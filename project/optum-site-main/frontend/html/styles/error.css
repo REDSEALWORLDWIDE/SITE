@@ -1,0 +1,224 @@
+
+.request-error-page-content {
+    -webkit-text-size-adjust: 100%;
+    --wm-toolbar-height: 67px;
+    color: #ffffff;
+    font-family: "Source Sans Pro", Arial, Helvetica, sans-serif;
+    box-sizing: inherit;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.3em;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 16px 16px;
+    box-sizing: border-box;
+}
+
+.default-error-page {
+    width: 700px;
+    max-width: 100%;
+    background: #929292;
+    overflow: hidden;
+    padding: 15px;
+    position: relative;
+    box-sizing: border-box;
+    min-height: 340px;
+}
+
+.default-error-page .action-buttons a {
+    display: inline-block;
+    min-width: 110px;
+    padding: 8px 16px;
+    border-radius: 3px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.default-error-page .btn-primary-md {
+    background: #6d6d6d;
+    color: #fff;
+}
+
+.default-error-page .btn-primary-md:hover {
+    background: #d3d4d4;
+}
+
+.default-error-page .btn-control-md {
+    background: #fff;
+    color: #191919;
+}
+
+.default-error-page .btn-control-md:hover {
+    border-color: #ffffff;
+}
+
+.default-error-page .message-container {
+    float: left;
+    margin: 0 auto;
+    width: 45%;
+}
+
+.default-error-page .message-container .error-title,
+.default-error-page .message-container .error-message {
+    margin-bottom: 12px;
+}
+
+.default-error-page .message-container .error-title {
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 1.3em;
+    color: #ffffff;
+    margin: 0 0 12px;
+}
+
+.default-error-page .message-container .error-message {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.5em;
+    color: rgb(54, 54, 54);
+    margin: 0 0 12px;
+}
+
+.default-error-page .message-container .error-message span {
+    padding: 0 5px;
+    color: #818181;
+}
+
+.default-error-page .error-image {
+    display: block;
+    float: right;
+    height: 210px;
+    margin: 20px 0;
+}
+
+.default-error-page .action-buttons {
+    bottom: 0;
+    padding: 18px 0;
+    position: absolute;
+    left: 15px;
+}
+
+.default-error-page .action-buttons a:first-child {
+    margin-right: 12px;
+}
+
+.default-error-page .contact-message {
+    text-align: center;
+    margin: 12px 0 0;
+    color: #757575;
+    font-size: 14px;
+    font-weight: 400;
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+}
+
+@media (max-width: 991px) {
+    .request-error-page-content {
+        margin-top: 0;
+        width: 100%;
+    }
+
+    .default-error-page .message-container {
+        float: none;
+        width: 100%;
+    }
+
+    .default-error-page .message-container .error-message,
+    .default-error-page .message-container .error-title {
+        text-align: center;
+    }
+
+    .default-error-page .message-container .error-title {
+        font-size: 30px;
+    }
+
+    .default-error-page .error-image {
+        float: none;
+        margin: 36px auto;
+        height: auto;
+        max-width: 100%;
+    }
+
+    .default-error-page .action-buttons {
+        position: static;
+        text-align: center;
+        padding: 18px 0 0;
+        left: auto;
+    }
+
+    .default-error-page .contact-message {
+        position: static;
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 767px) {
+    .default-error-page .message-container {
+        float: left;
+        width: 45%;
+    }
+
+    .default-error-page .message-container .error-message,
+    .default-error-page .message-container .error-title {
+        text-align: left;
+    }
+
+    .default-error-page .error-image {
+        float: right;
+        height: 126px;
+    }
+
+    .default-error-page .action-buttons {
+        position: absolute;
+        left: 15px;
+    }
+}
+
+@media (max-width: 543px) {
+    .request-error-page-content {
+        margin-top: 0;
+        width: 100%;
+    }
+
+    .default-error-page .message-container {
+        float: none;
+        width: 100%;
+    }
+
+    .default-error-page .message-container .error-message,
+    .default-error-page .message-container .error-title {
+        text-align: center;
+    }
+
+    .default-error-page .message-container .error-title {
+        font-size: 20px;
+    }
+
+    .default-error-page .error-image {
+        float: none;
+        margin: 36px auto;
+        height: auto;
+        max-width: 100%;
+    }
+
+    .default-error-page .action-buttons {
+        position: static;
+        text-align: center;
+        left: auto;
+    }
+
+    .default-error-page .contact-message {
+        position: static;
+        margin-top: 12px;
+    }
+}
+body:has(.request-error-page-content) {
+    background: #585858;
+}
